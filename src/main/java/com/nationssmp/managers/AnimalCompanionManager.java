@@ -110,13 +110,13 @@ public class AnimalCompanionManager {
                 if (dist > 50) {
                     companion.teleport(player.getLocation().clone().add(2, 0, 0));
                 } else if (dist > 4) {
-                    companion.getPathfinder().moveTo(player);
+                    if (companion instanceof Mob mob) mob.getPathfinder().moveTo(player);
                 }
 
                 // Attack nearby hostiles
                 for (Entity nearby : companion.getNearbyEntities(8, 8, 8)) {
                     if (nearby instanceof Monster || nearby instanceof Slime) {
-                        companion.getPathfinder().moveTo(nearby);
+                        if (companion instanceof Mob mob) mob.getPathfinder().moveTo(nearby);
                         ((LivingEntity) nearby).damage(dmg, companion);
                         break;
                     }
